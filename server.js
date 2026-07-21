@@ -25,9 +25,9 @@ const app = express();
 // =======================
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173", 
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
-  })
+  }),
 );
 
 app.use(express.json());
@@ -59,7 +59,7 @@ const complaintRoutes = require("./routes/complaintRoutes");
 // =======================
 app.use("/api/users", authRoutes);
 app.use("/api/profile", userRoutes);
-app.use("/api/products", productRoutes); // ഇവിടേക്കാണ് സെർച്ച് റിക്വസ്റ്റ് എത്തുന്നത്
+app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/seller", sellerRoutes);

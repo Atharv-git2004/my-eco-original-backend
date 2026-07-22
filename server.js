@@ -23,9 +23,13 @@ const app = express();
 // =======================
 // 3️⃣ MIDDLEWARES
 // =======================
+// ✅ CORS Error പരിഹരിക്കാൻ Vercel ലിങ്ക് ഇവിടെ ചേർത്തിട്ടുണ്ട്
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: [
+      "http://localhost:5173", // ലോക്കൽ ഡെവലപ്മെന്റിന്
+      "https://my-eco-original.vercel.app", // Vercel ലൈവ് സൈറ്റിന്
+    ],
     credentials: true,
   }),
 );

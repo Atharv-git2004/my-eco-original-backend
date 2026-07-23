@@ -5,11 +5,7 @@ const router = express.Router();
  * 📁 Import Controllers
  * Ensure these functions exist in authController with the exact names.
  */
-const {
-  loginUser,
-  registerUser,
-  googleLoginController,
-} = require("../controllers/authController");
+const { loginUser, registerUser, googleLoginController } = require("../controllers/authController");
 
 /* ==========================================================
    AUTH ROUTES

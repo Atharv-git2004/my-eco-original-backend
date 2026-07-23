@@ -3,17 +3,12 @@ const User = require("../models/User");
 
 /**
  * 🔐 PROTECT MIDDLEWARE
- * Verifies if the user is logged in
  */
 const protect = async (req, res, next) => {
   try {
     let token;
 
-    // Extract token from Authorization header
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer")
-    ) {
+    if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
       token = req.headers.authorization.split(" ")[1];
     }
 
@@ -24,10 +19,9 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    // ✅ Same fallback secret key matching userController
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || "super_secret_key_123");
 
-    // Find user from database (excluding password)
     const user = await User.findById(decoded.id).select("-password");
 
     if (!user) {
@@ -37,7 +31,6 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Check if account is active
     if (user.isActive === false) {
       return res.status(403).json({
         success: false,
@@ -45,7 +38,6 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Attach user data to request object
     req.user = user;
     next();
   } catch (error) {
@@ -65,10 +57,8 @@ const protect = async (req, res, next) => {
 
 /**
  * 🛒 SELLER / ADMIN AUTHORIZATION
- * Grants access only to Sellers and Admins
  */
 const seller = (req, res, next) => {
-  // Ensure this is called after the protect middleware
   if (!req.user) {
     return res.status(401).json({ success: false, message: "Unauthorized access" });
   }
@@ -87,7 +77,6 @@ const seller = (req, res, next) => {
 
 /**
  * 👑 ADMIN ONLY AUTHORIZATION
- * Grants access only to Admins
  */
 const admin = (req, res, next) => {
   if (!req.user) {

@@ -4,17 +4,18 @@ const wishlistSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Ensure your User model is named 'User'
+      ref: "User",
       required: true,
+      unique: true, // ✅ ഒരു യൂസർക്ക് ഒരേയൊരു wishlist എക്സിസ്റ്റ് ചെയ്യുന്നുള്ളൂ എന്ന് ഉറപ്പാക്കുന്നു
     },
     products: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Product", // Ensure your Product model is named 'Product'
+        ref: "Product",
       },
     ],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Wishlist", wishlistSchema);

@@ -23,7 +23,7 @@ const app = express();
 // =======================
 // 3️⃣ MIDDLEWARES
 // =======================
-// ✅ CORS Error പരിഹരിക്കാൻ Vercel ലിങ്ക് ഇവിടെ ചേർത്തിട്ടുണ്ട്
+// ✅ CORS Error പ
 app.use(
   cors({
     origin: [
@@ -57,6 +57,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const sellerRoutes = require("./routes/sellerRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
+const cartRoutes = require("./routes/cartRoutes");
 
 // =======================
 // 6️⃣ API ENDPOINTS
@@ -69,6 +70,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/seller", sellerRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/complaints", complaintRoutes);
+app.use("/api/cart", cartRoutes); 
 
 // =======================
 // 7️⃣ BASE ROUTE

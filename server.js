@@ -23,12 +23,11 @@ const app = express();
 // =======================
 // 3️⃣ MIDDLEWARES
 // =======================
-// ✅ CORS Error പ
 app.use(
   cors({
     origin: [
-      "http://localhost:5173", // ലോക്കൽ ഡെവലപ്മെന്റിന്
-      "https://my-eco-original.vercel.app", // Vercel ലൈവ് സൈറ്റിന്
+      "http://localhost:5173", // Local development
+      "https://my-eco-original.vercel.app", // Vercel live site
     ],
     credentials: true,
   }),
@@ -70,7 +69,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/seller", sellerRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/complaints", complaintRoutes);
-app.use("/api/cart", cartRoutes); 
+app.use("/api/cart", cartRoutes);
 
 // =======================
 // 7️⃣ BASE ROUTE
@@ -107,6 +106,8 @@ app.use((err, req, res, next) => {
 // 🔟 SERVER START
 // =======================
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
+
+// ✅ FIXED: Added '0.0.0.0' for proper Render deployment routing
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
